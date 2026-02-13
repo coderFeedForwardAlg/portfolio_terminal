@@ -24,18 +24,18 @@ const NavigationBar = () => {
             Home
           </Link>
         </li>
-        <li style={{ marginRight: '20px' }}>
-          <Link
-            to="/terminal"
-            style={{
-              color: 'white',
-              textDecoration: 'none',
-              fontSize: '18px'
-            }}
-          >
-            Terminal
-          </Link>
-        </li>
+        {/* <li style={{ marginRight: '20px' }}> */}
+        {/*   <Link */}
+        {/*     to="/terminal" */}
+        {/*     style={{ */}
+        {/*       color: 'white', */}
+        {/*       textDecoration: 'none', */}
+        {/*       fontSize: '18px' */}
+        {/*     }} */}
+        {/*   > */}
+        {/*     Terminal */}
+        {/*   </Link> */}
+        {/* </li> */}
         <li style={{ marginRight: '20px' }}>
           <Link
             to="/project1"
@@ -46,6 +46,18 @@ const NavigationBar = () => {
             }}
           >
             Project 1
+          </Link>
+        </li>
+        <li style={{ marginRight: '20px' }}>
+          <Link
+            to="/experience"
+            style={{
+              color: 'white',
+              textDecoration: 'none',
+              fontSize: '18px'
+            }}
+          >
+            Experience
           </Link>
         </li>
         <li>

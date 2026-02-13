@@ -5,13 +5,19 @@ use axum::{
     extract::Path,
     routing::{get, post},
 };
+use serde::{Deserialize, Serialize};
+
 use minio_rsc::{Minio, client::PresignedArgs, provider::StaticProvider};
+use portable_pty::{CommandBuilder, PtySize, native_pty_system};
 use serde_json::{Value, json};
 use sqlx::postgres::PgPoolOptions;
 use std::env;
+use std::env::args;
 use std::process::Command;
 use std::result::Result;
 use tower_http::cors::{AllowOrigin, CorsLayer};
+
+use bytes::Bytes;
 
 use axum::response::{Html, IntoResponse};
 use tower::service_fn;
@@ -22,6 +28,16 @@ use socketioxide::{
     extract::{Data, SocketRef},
 };
 use tracing::info;
+
+#[derive(Debug, Deserialize)]
+struct TerminalInput {
+    data: String,
+}
+
+#[derive(Debug, Serialize)]
+struct TerminalOutput {
+    data: Vec<u8>,
+}
 
 async fn python() -> Result<Json<Value>, (StatusCode, String)> {
     // Call the Python FastAPI service
@@ -93,12 +109,83 @@ async fn health() -> String {
 async fn websocket_handler(socket: SocketRef) {
     info!(ns = ?socket.ns(), "WebSocket connected");
 
+    // Create PTY
+    let pty_system = native_pty_system();
+    let pair = pty_system
+        .openpty(PtySize {
+            rows: 24,
+            cols: 80,
+            pixel_width: 0,
+            pixel_height: 0,
+        })
+        .unwrap();
+
+    // Spawn shell
+    println!("about to spon shell");
+    let mut cmd = CommandBuilder::new("/bin/bash");
+    cmd.env("TERM", "xterm-256color");
+    let _child = pair.slave.spawn_command(cmd).unwrap();
+    drop(pair.slave);
+    println!("finished sponing shell and droped chiled");
+
+    let mut reader = pair.master.try_clone_reader().unwrap();
+    let writer = pair.master.take_writer().unwrap();
+    let master = pair.master; // Keep this for resize
+
+    // Clone socket for different tasks
+    let socket_clone = socket.clone();
+
+    // Task: Read from PTY and send to client
+    tokio::spawn(async move {
+        println!("sponng thred with tokio");
+        let mut buf = [0u8; 8192];
+        loop {
+            match reader.read(&mut buf) {
+                Ok(0) => {
+                    println!("PTY closed");
+                    break;
+                }
+                Ok(n) => {
+                    println!("num pyt: {}", n);
+                    let data = buf[..n].to_vec();
+                    // Send binary data to client
+                    let _ = socket_clone.emit("output", data);
+                }
+                Err(e) => {
+                    eprintln!("Read error: {}", e);
+                    break;
+                }
+            }
+        }
+    });
+
+    // Handle input from client
+    let writer = std::sync::Arc::new(tokio::sync::Mutex::new(writer));
+    let writer_clone = writer.clone();
+
+    socket.on(
+        "input",
+        move |socket: SocketRef, Data::<TerminalInput>(data)| {
+            print!("socke receve input event");
+            let writer = writer_clone.clone();
+            tokio::spawn(async move {
+                let mut w = writer.lock().await;
+                let _ = w.write_all(data.data.as_bytes());
+            });
+        },
+    );
+
+    //////////////// end ////////////////////
+
     socket.on(
         "terminal_input",
         |socket: SocketRef, data: Data<String>| async move {
+            println!("socket for termian_input event");
             info!(input = data.as_str(), "Received terminal input");
+            let mut args: Vec<&str> = data.split_whitespace().collect();
+            let base_command = args.remove(0);
 
-            match Command::new(data.as_str()).output() {
+            match Command::new(base_command).args(args).output() {
                 Ok(output) => {
                     // Convert the command output to a string
                     let output_str = String::from_utf8_lossy(&output.stdout);
@@ -156,6 +243,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Register the namespace handler
     io.ns("/", websocket_handler);
+    io.ns("/socket", websocket_handler);
 
     let app = Router::new()
         .route("/health", get(health))

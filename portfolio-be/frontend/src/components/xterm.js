@@ -106,8 +106,7 @@ function XTermTerminal() {
             } else if (command.trim() === 'ssh') {
               socketRef.current.emit('terminal_input', command.trim());
             }else {
-              socketRef.current.emit('terminal_input', command.trim());
-              
+              socketRef.current.emit('input', command);
             }
 
             // Send the command to the backend via WebSocket

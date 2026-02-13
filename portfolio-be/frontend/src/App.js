@@ -4,6 +4,7 @@ import LandingPage from './pages/LandingPage';
 import TerminalPage from './pages/TerminalPage';
 import Project1Page from './pages/Project1Page';
 import ChatWithAIPage from './pages/ChatWithAIPage';
+import Experiance from './pages/Experiance';
 import NavigationBar from './components/NavigationBar';
 
 function App() {
@@ -14,13 +15,14 @@ function App() {
         <main style={{ flex: 1, margin: 0, padding: 0, width: '100%' }}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
-            <Route path="/terminal" element={
-              <div style={{ width: '100%', height: '100%' }}>
-                <TerminalPage />
-              </div>
-            } />
+            {/* <Route path="/terminal" element={ */}
+            {/*   <div style={{ width: '100%', height: '100%' }}> */}
+            {/*     <TerminalPage /> */}
+            {/*   </div> */}
+            {/* } /> */}
             <Route path="/project1" element={<Project1Page />} />
             <Route path="/chat" element={<ChatWithAIPage />} />
+            <Route path="/experience" element={<Experiance />} />
 
           </Routes>
         </main>
