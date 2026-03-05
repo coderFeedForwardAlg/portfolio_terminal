@@ -1,0 +1,9 @@
+[package]
+name = "terminal"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+portable-pty = "0.8"
+crossterm = "0.27"
+vte = "0.15.0"
