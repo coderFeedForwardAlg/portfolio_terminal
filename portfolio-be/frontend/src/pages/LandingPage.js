@@ -231,7 +231,7 @@ const LandingPage = () => {
             color: '#00cc00',
             marginTop: '30px'
           }}>
-            I am a full-stack developer with expertise in building maintainable and scalable code, and building end-to-end retures in response to user pain points
+            I am a full-stack developer with expertise in building maintainable and scalable code, and building end-to-end feature in response to user pain points
           </p>
           <p style={{
             fontSize: '1.1rem',

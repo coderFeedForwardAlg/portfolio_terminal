@@ -74,6 +74,18 @@ Analyzed data using R to identify barriers to mental health resource access in t
 EDUCATION
 Juniata College
 BS | Aug 2020 - May 2024 | GPA: 3.6
+
+
+** maxs life phisosophy
+Max is willing to take risks as long as the expected payoff is opsotive.
+Max is natruarly works very hard and find meaning in his career. 
+He finds social aproval from his pers very motavating and wants to show is pers that he is hard working and talanted.
+He needs some level of choas or Pandemonium in his work invironment to funciton well and thrives in somewhat high stacks and ambigues invronments.
+Max needs to be able to see how the work hi is doing impacts users in a positive way to preform his best at work.
+
+Max beleves 80-90 hour weeks, is a good amout of work per week. He can do 18 hour days be if he consistanty does that each day the quality of his code drops off.
+
+
 """
 
 app = FastAPI()
@@ -100,22 +112,18 @@ def get_conversation_chain(session_id: str):
         llm = ChatGoogleGenerativeAI(
             model="gemini-3-flash-preview",
             google_api_key=os.getenv("GEMINI_API_KEY"),
-            temperature=0.7
+            temperature=0.7,
         )
 
         # Initialize memory for the conversation
         memory = ConversationBufferMemory(
             input_key="input",
             memory_key="history",
-            return_messages=True  # Return messages as objects instead of strings
+            return_messages=True,  # Return messages as objects instead of strings
         )
 
         # Create the conversation chain
-        conversation_chain = ConversationChain(
-            llm=llm,
-            memory=memory,
-            verbose=True
-        )
+        conversation_chain = ConversationChain(llm=llm, memory=memory, verbose=True)
 
         # Add the system instructions as the first AI message to establish context
         conversation_chain.memory.chat_memory.add_ai_message(system_instructions)
@@ -140,7 +148,9 @@ async def chat(request: Request, chat_request: ChatRequest):
         response = conversation_chain.invoke({"input": chat_request.message})
 
         # Extract the response text
-        response_text = response.get("response", "Sorry, I couldn't generate a response.")
+        response_text = response.get(
+            "response", "Sorry, I couldn't generate a response."
+        )
 
         return {
             "response": response_text.strip(),

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 
 const ChatWithAIPage = () => {
   const [messages, setMessages] = useState([
-    { id: 1, sender: 'ai', text: 'Hello! I\'m your AI assistant. How can I help you today?' }
+    { id: 1, sender: 'ai', text: 'Hello! I\'m here to tell you anything you want to know about Max Gaspers Scott. Feel free to ask about his experiance, views on work or life philosophy' }
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
