@@ -148,7 +148,7 @@ fn main() {
         })
         .unwrap();
 
-    let cmd = CommandBuilder::new("btop");
+    let cmd = CommandBuilder::new("nvim");
     let child = pair.slave.spawn_command(cmd).unwrap();
     // Drop the slave fd in *this* process. The master reader only returns EIO
     // (signalling EOF) once every holder of the slave fd has closed it.
