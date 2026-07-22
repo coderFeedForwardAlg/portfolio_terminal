@@ -8,7 +8,7 @@ const skillGroups = [
   },
   {
     title: 'Backend',
-    items: ['Python/FastAPI', 'Node.js', 'Rust/Axum', 'RESTful APIs', 'Postgres', 'GCP'],
+    items: ['Rust/Axum', 'Python/FastAPI', 'Node.js', 'RESTful APIs', 'Postgres', 'GCP'],
   },
   {
     title: 'Tools',
@@ -53,7 +53,7 @@ const LandingPage = () => {
               <p className="page-subtitle">
                 <ThemeText
                   founder="Full-stack engineer building maintainable products, practical AI tools, and scalable systems that wont page you at 3am"
-                  vc="Engineer that can build features acrosse the stack, AI solutions, and market-viable MVPs."
+                  vc="Developing Frontend and Backend features, AI solutions, and market-viable MVPs."
                 />
               </p>
 
@@ -64,14 +64,22 @@ const LandingPage = () => {
               </div>
 
               <div className="cta-row">
-                <a
+                {isVCMode ? (<a
                   className="button-link"
-                  href="https://github.com/max-gaspers-scott"
+                  href="https://www.linkedin.com/in/max-gaspers-scott-575b3a21a/"
                   target="_blank"
                   rel="noopener noreferrer"
-                >
-                  View GitHub
-                </a>
+                >View Linkedin</a>) :
+
+                  (<a
+                    className="button-link"
+                    href="https://github.com/max-gaspers-scott"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >View Github</a>)}
+
+
+
                 <a
                   className="button-link button-link--secondary"
                   href="mailto:gaspersscottma@gmail.com"
@@ -86,13 +94,13 @@ const LandingPage = () => {
               <p className="page-copy landing-copy">
                 <ThemeText
                   founder="I am a full-stack developer with expertise in building maintainable and scalable code, and building end-to-end features in response to user pain points."
-                  vc="I am an experienced full-stack engineer specialized in accelerating product velocity, aligning tech stacks with business goals, and shipping reliable systems."
+                  vc="I am an experienced full-stack engineer specialized in accelerating product velocity, aligning  with business goals, and shipping reliable systems."
                 />
               </p>
               <p className="page-copy landing-copy">
                 <ThemeText
                   founder="My experience spans across web development, API design, and software architecture. I enjoy creating useful applications and implementing innovative solutions."
-                  vc="My expertise includes end-to-end web architectures, high-throughput APIs, and strategic AI integrations. I design software with maintenance costs and long-term scalability in mind."
+                  vc="My expertise includes end-to-end web architectures, and strategic AI integrations. I design software with maintenance costs and long-term scalability in mind."
                 />
               </p>
 
@@ -112,7 +120,7 @@ const LandingPage = () => {
               <h4>Core strengths</h4>
               <p className="landing-highlight-note">
                 <ThemeText
-                  founder="Thoughtful product execution paired with strong backend and systems fundamentals."
+                  founder="Strong backend and systems fundamentals. I can and will clean up all the AI slop that somebody pushed without reading, so that you don't have to."
                   vc="High product-velocity execution paired with a robust focus on reliability and ROI."
                 />
               </p>
@@ -125,9 +133,9 @@ const LandingPage = () => {
                   </>
                 ) : (
                   <>
-                    <li>Full-stack product delivery from concept to deployment</li>
                     <li>Backend systems and API design with scalability in mind</li>
                     <li>Strong emphasis on maintainability, iteration, and user feedback</li>
+                    <li>I use vim and arch if it means anything</li>
                   </>
                 )}
               </ul>
