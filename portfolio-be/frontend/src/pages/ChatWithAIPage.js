@@ -77,7 +77,7 @@ const ChatWithAIPage = () => {
     }
   };
 
-  const handleKeyPress = (e) => {
+  const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !isLoading) {
       handleSendMessage();
     }
@@ -98,171 +98,54 @@ const ChatWithAIPage = () => {
   };
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: 'radial-gradient(circle, #0a0a0a 0%, #000000 100%)',
-      color: '#00ff00',
-      fontFamily: "'Courier New', monospace",
-      padding: '20px',
-      boxSizing: 'border-box',
-      width: '100%',
-      position: 'relative',
-      overflow: 'hidden'
-    }}>
-      {/* Grid background */}
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        backgroundImage: `
-          linear-gradient(rgba(0, 255, 0, 0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(0, 255, 0, 0.05) 1px, transparent 1px)
-        `,
-        backgroundSize: '50px 50px',
-        zIndex: 0
-      }}></div>
+    <div className="page-shell">
+      <div className="page-shell__content">
+        <section className="panel panel--padded chat-layout">
+          <div className="chat-header">
+            <div>
+              <div className="eyebrow">Interactive assistant</div>
+              <h1 className="section-title" style={{ marginBottom: '0.35rem' }}>Chat with AI</h1>
+              <p className="page-copy" style={{ marginBottom: 0 }}>
+                Ask about Max Gaspers Scott&apos;s experience, work style, or project background.
+              </p>
+            </div>
 
-      <div style={{
-        maxWidth: '900px',
-        margin: '0 auto',
-        position: 'relative',
-        zIndex: 2,
-        height: 'calc(100vh - 40px)',
-        display: 'flex',
-        flexDirection: 'column'
-      }}>
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          marginBottom: '20px'
-        }}>
-          <h1 style={{
-            fontSize: '2rem',
-            fontWeight: 'bold',
-            color: '#00ff00',
-            textShadow: '0 0 10px rgba(0, 255, 0, 0.7)',
-            letterSpacing: '1px',
-            textAlign: 'center',
-            margin: 0
-          }}>
-            CHAT WITH AI
-          </h1>
+            <button type="button" className="danger-button" onClick={handleClearChat}>
+              Clear chat
+            </button>
+          </div>
 
-          <button
-            onClick={handleClearChat}
-            style={{
-              padding: '8px 12px',
-              backgroundColor: 'transparent',
-              color: '#ff6b6b',
-              border: '1px solid #ff6b6b',
-              cursor: 'pointer',
-              fontFamily: "'Courier New', monospace",
-              fontSize: '0.9rem',
-              boxShadow: '0 0 5px rgba(255, 107, 107, 0.3)',
-              transition: 'all 0.3s'
-            }}
-            onMouseOver={(e) => {
-              e.target.style.background = 'rgba(255, 107, 107, 0.1)';
-              e.target.style.boxShadow = '0 0 10px rgba(255, 107, 107, 0.5)';
-            }}
-            onMouseOut={(e) => {
-              e.target.style.background = 'transparent';
-              e.target.style.boxShadow = '0 0 5px rgba(255, 107, 107, 0.3)';
-            }}
-          >
-            CLEAR CHAT
-          </button>
-        </div>
-
-        <div style={{
-          flex: 1,
-          backgroundColor: 'rgba(0, 15, 0, 0.7)',
-          border: '1px solid rgba(0, 255, 0, 0.3)',
-          boxShadow: '0 0 15px rgba(0, 255, 0, 0.2)',
-          padding: '20px',
-          marginBottom: '20px',
-          overflowY: 'auto',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '15px'
-        }}>
-          {messages.map((message) => (
-            <div
-              key={message.id}
-              style={{
-                alignSelf: message.sender === 'user' ? 'flex-end' : 'flex-start',
-                backgroundColor: message.sender === 'user' ? 'rgba(0, 50, 0, 0.8)' : 'rgba(0, 30, 0, 0.8)',
-                padding: '12px 16px',
-                borderRadius: '8px',
-                maxWidth: '70%',
-                border: '1px solid rgba(0, 255, 0, 0.3)'
-              }}
-            >
-              <div style={{
-                color: message.sender === 'user' ? '#00ff00' : '#00cc00',
-                fontSize: '1rem'
-              }}>
+          <div className="chat-log">
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`chat-bubble ${message.sender === 'user' ? 'chat-bubble--user' : 'chat-bubble--ai'}`}
+              >
                 {message.text}
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        <div style={{
-          display: 'flex',
-          gap: '10px'
-        }}>
-          <input
-            type="text"
-            value={inputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyPress={handleKeyPress}
-            placeholder="Type your message here..."
-            disabled={isLoading || !sessionId}
-            style={{
-              flex: 1,
-              padding: '12px',
-              backgroundColor: 'rgba(0, 20, 0, 0.8)',
-              color: '#00ff00',
-              border: '1px solid rgba(0, 255, 0, 0.3)',
-              borderRadius: 0,
-              fontFamily: "'Courier New', monospace",
-              fontSize: '1rem'
-            }}
-          />
-          <button
-            onClick={handleSendMessage}
-            disabled={isLoading || !sessionId}
-            style={{
-              padding: '12px 24px',
-              backgroundColor: isLoading || !sessionId ? 'rgba(0, 50, 0, 0.5)' : 'transparent',
-              color: '#00ff00',
-              border: '1px solid #00ff00',
-              cursor: (isLoading || !sessionId) ? 'not-allowed' : 'pointer',
-              fontFamily: "'Courier New', monospace",
-              fontSize: '1rem',
-              boxShadow: (isLoading || !sessionId) ? 'none' : '0 0 10px rgba(0, 255, 0, 0.3)',
-              transition: 'all 0.3s'
-            }}
-            onMouseOver={(e) => {
-              if (!(isLoading || !sessionId)) {
-                e.target.style.background = 'rgba(0, 255, 0, 0.1)';
-                e.target.style.boxShadow = '0 0 15px rgba(0, 255, 0, 0.5)';
-              }
-            }}
-            onMouseOut={(e) => {
-              if (!(isLoading || !sessionId)) {
-                e.target.style.background = 'transparent';
-                e.target.style.boxShadow = '0 0 10px rgba(0, 255, 0, 0.3)';
-              }
-            }}
-          >
-            {isLoading ? 'SENDING...' : 'SEND'}
-          </button>
-        </div>
+          <div className="chat-composer">
+            <input
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Type your message here..."
+              disabled={isLoading || !sessionId}
+              className="chat-input"
+            />
+            <button
+              type="button"
+              onClick={handleSendMessage}
+              disabled={isLoading || !sessionId}
+              className="chat-send"
+            >
+              {isLoading ? 'Sending...' : 'Send'}
+            </button>
+          </div>
+        </section>
       </div>
     </div>
   );
