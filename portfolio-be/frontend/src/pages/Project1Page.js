@@ -31,14 +31,15 @@ const Project1Page = () => {
       <div className="page-shell__content section-stack">
         <section className="section-card center-text">
           <div className="eyebrow">Featured project</div>
-          <h1 className="page-title">RAG AI application for Penn National Insurance</h1>
+          <h1 className="page-title">Insurance Projects</h1>
           <p className="page-copy" style={{ marginLeft: 'auto', marginRight: 'auto' }}>
-            AI solution for processing and understanding large amounts of documentation.
+            AI solutions for processing and understanding documentation and insurance terminology.
           </p>
         </section>
 
         <section className="section-card">
-          <h2 className="section-title">Overview</h2>
+          <h2 className="section-title">Penn Insurance</h2>
+          <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', color: 'var(--text)' }}>Overview</h3>
           <p className="page-copy">
             This site is a demo sent to Penn National Insurance after some of their staff noted that reading through their documentation was consuming more time than they could spare. I made this to show how I could help their company as a contract software engineer. Negotiation is currently under way.
           </p>
@@ -71,7 +72,7 @@ const Project1Page = () => {
         </div>
 
         <section className="section-card">
-          <h2 className="section-title">Screenshots</h2>
+          <h2 className="section-title">Penn Insurance Screenshots</h2>
           <div className="image-grid">
             {screenshots.map((shot) => (
               <div key={shot.alt} className="image-card">
@@ -88,9 +89,43 @@ const Project1Page = () => {
         </section>
 
         <section className="section-card">
+          <h2 className="section-title">Harcorp Life</h2>
+          <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', color: 'var(--text)' }}>Overview & Purpose</h3>
+          <p className="page-copy">
+            Made for Harcorp Life to help with their mission to educate users on life insurance by providing a way to look up insurance terms and get definitions.
+          </p>
+          <p className="page-copy" style={{ marginBottom: '1.5rem' }}>
+            Check it out:{' '}
+            <a className="subtle-link" href="https://maxs-harcorp-demo.team-stingray.com/" target="_blank" rel="noopener noreferrer">
+              maxs-harcorp-demo.team-stingray.com
+            </a>
+          </p>
+
+          <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', color: 'var(--text)' }}>Architecture & Technical Explanation</h3>
+          <p className="page-copy" style={{ marginBottom: '1.5rem' }}>
+            Used Postgres with the paradadb extension to run similarity search within Postgres to find terms similar to what the user typed and sort by similarity.
+          </p>
+
+          <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', color: 'var(--text)' }}>Harcorp Life Screenshots</h3>
+          <div className="image-grid">
+            {screenshots.map((shot) => (
+              <div key={'harcorp-' + shot.alt} className="image-card">
+                <img
+                  src={shot.src}
+                  alt={'Harcorp ' + shot.alt}
+                  className="image-thumb"
+                  onClick={() => openModal(shot.src, 'Harcorp ' + shot.alt)}
+                />
+                <p className="caption">Harcorp Life - {shot.alt}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="section-card">
           <h2 className="section-title">Outcome</h2>
           <p className="page-copy" style={{ marginBottom: 0 }}>
-            This application served as a successful demo to show how I could help Penn National solve real problems.
+            These applications served as successful demos to show how I could help companies solve real problems with AI and search technologies.
           </p>
         </section>
 
