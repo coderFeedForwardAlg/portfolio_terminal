@@ -1,33 +1,41 @@
+import React from 'react';
 import './App.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
-import TerminalPage from './pages/TerminalPage';
 import Project1Page from './pages/Project1Page';
 import ChatWithAIPage from './pages/ChatWithAIPage';
 import Experiance from './pages/Experiance';
+import BensChatCliPage from './pages/BensChatCliPage';
 import NavigationBar from './components/NavigationBar';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 
-function App() {
+function AppContent() {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <Router>
-      <div className="App" style={{ margin: 0, padding: 0, width: '100%', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-        <NavigationBar />
-        <main style={{ flex: 1, margin: 0, padding: 0, width: '100%' }}>
+      <div className="App">
+        <NavigationBar theme={theme} toggleTheme={toggleTheme} />
+        <main className="app-main">
           <Routes>
             <Route path="/" element={<LandingPage />} />
-            {/* <Route path="/terminal" element={ */}
-            {/*   <div style={{ width: '100%', height: '100%' }}> */}
-            {/*     <TerminalPage /> */}
-            {/*   </div> */}
-            {/* } /> */}
             <Route path="/project1" element={<Project1Page />} />
+            <Route path="/project2" element={<BensChatCliPage />} />
             <Route path="/chat" element={<ChatWithAIPage />} />
             <Route path="/experience" element={<Experiance />} />
-
+            <Route path="/bens-chat-cli" element={<BensChatCliPage />} />
           </Routes>
         </main>
       </div>
     </Router>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
 

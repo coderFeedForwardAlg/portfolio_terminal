@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTheme, ThemeText } from '../context/ThemeContext';
 
 const skillGroups = [
   {
@@ -7,7 +8,7 @@ const skillGroups = [
   },
   {
     title: 'Backend',
-    items: ['Python/FastAPI', 'Node.js', 'Rust/Axum', 'RESTful APIs', 'Postgres', 'GCP'],
+    items: ['Rust/Axum', 'Python/FastAPI', 'Node.js', 'RESTful APIs', 'Postgres', 'GCP'],
   },
   {
     title: 'Tools',
@@ -15,9 +16,14 @@ const skillGroups = [
   },
 ];
 
-const focusAreas = ['Full-stack delivery', 'AI-enabled products', 'Backend architecture'];
-
 const LandingPage = () => {
+  const { isVCMode } = useTheme();
+
+  // Dynamically change list of focus areas based on mode
+  const focusAreas = isVCMode
+    ? ['Enterprise scalability', 'Product-Market Fit', 'AI Integration', 'Team Alignment']
+    : ['Full-stack delivery', 'AI-enabled products', 'Backend architecture', 'Systems hacking'];
+
   return (
     <div className="page-shell page-shell--centered">
       <div className="page-shell__content landing-content">
@@ -27,16 +33,28 @@ const LandingPage = () => {
               <div className="landing-brand-row">
                 <div className="landing-monogram">MGS</div>
                 <div className="landing-meta">
-                  <span className="landing-meta-label">Portfolio</span>
-                  <span className="landing-meta-text">Engineering, product thinking, and practical AI</span>
+                  <span className="landing-meta-label">
+                    <ThemeText founder="Hacker Workspace" vc="Professional Portfolio" />
+                  </span>
+                  <span className="landing-meta-text">
+                    <ThemeText
+                      founder="Engineering, product thinking, and practical AI"
+                      vc="Full-stack engineering & business-driven product delivery"
+                    />
+                  </span>
                 </div>
               </div>
 
-              <div className="eyebrow">Software engineer</div>
+              <div className="eyebrow">
+                <ThemeText founder="Full-Stack Engineer" vc="Software Engineer" />
+              </div>
 
               <h1 className="page-title">Max Gaspers Scott</h1>
               <p className="page-subtitle">
-                Full-stack engineer building maintainable products, practical AI tools, and scalable systems.
+                <ThemeText
+                  founder="Full-stack engineer building maintainable products, practical AI tools, and scalable systems that wont page you at 3am"
+                  vc="Developing Frontend and Backend features, AI solutions, and market-viable MVPs."
+                />
               </p>
 
               <div className="landing-chip-row">
@@ -46,14 +64,22 @@ const LandingPage = () => {
               </div>
 
               <div className="cta-row">
-                <a
+                {isVCMode ? (<a
                   className="button-link"
-                  href="https://github.com/max-gaspers-scott"
+                  href="https://www.linkedin.com/in/max-gaspers-scott-575b3a21a/"
                   target="_blank"
                   rel="noopener noreferrer"
-                >
-                  View GitHub
-                </a>
+                >View Linkedin</a>) :
+
+                  (<a
+                    className="button-link"
+                    href="https://github.com/max-gaspers-scott"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >View Github</a>)}
+
+
+
                 <a
                   className="button-link button-link--secondary"
                   href="mailto:gaspersscottma@gmail.com"
@@ -66,14 +92,25 @@ const LandingPage = () => {
 
               <h2 className="section-title">Overview</h2>
               <p className="page-copy landing-copy">
-                I am a full-stack developer with expertise in building maintainable and scalable code, and building end-to-end feature in response to user pain points.
+                <ThemeText
+                  founder="I am a full-stack developer with expertise in building maintainable and scalable code, and building end-to-end features in response to user pain points."
+                  vc="I am an experienced full-stack engineer specialized in accelerating product velocity, aligning  with business goals, and shipping reliable systems."
+                />
               </p>
               <p className="page-copy landing-copy">
-                My experience spans across web development, API design, and software architecture. I enjoy creating usefull aplications and implementing innovative solutions.
+                <ThemeText
+                  founder="My experience spans across web development, API design, and software architecture. I enjoy creating useful applications and implementing innovative solutions."
+                  vc="My expertise includes end-to-end web architectures, and strategic AI integrations. I design software with maintenance costs and long-term scalability in mind."
+                />
               </p>
 
               <div className="status-bar">
-                <span>Current focus: Product-minded engineering</span>
+                <span>
+                  <ThemeText
+                    founder="Current focus: Product-minded engineering"
+                    vc="Current focus: MVP design & AI product delivery"
+                  />
+                </span>
                 <span>Availability: Open to opportunities</span>
               </div>
             </div>
@@ -82,12 +119,25 @@ const LandingPage = () => {
               <div className="landing-card-label">What I bring</div>
               <h4>Core strengths</h4>
               <p className="landing-highlight-note">
-                Thoughtful product execution paired with strong backend and systems fundamentals.
+                <ThemeText
+                  founder="Strong backend and systems fundamentals. I can and will clean up all the AI slop that somebody pushed without reading, so that you don't have to."
+                  vc="High product-velocity execution paired with a robust focus on reliability and ROI."
+                />
               </p>
               <ul className="bullet-list">
-                <li>Full-stack product delivery from concept to deployment</li>
-                <li>Backend systems and API design with scalability in mind</li>
-                <li>Strong emphasis on maintainability, iteration, and user feedback</li>
+                {isVCMode ? (
+                  <>
+                    <li>Rapid MVP development with lean architecture & high scalability</li>
+                    <li>Technical leadership & close alignment with business goals</li>
+                    <li>Hands-on experience building AI/RAG solutions for enterprise</li>
+                  </>
+                ) : (
+                  <>
+                    <li>Backend systems and API design with scalability in mind</li>
+                    <li>Strong emphasis on maintainability, iteration, and user feedback</li>
+                    <li>I use vim and arch if it means anything</li>
+                  </>
+                )}
               </ul>
             </div>
           </div>

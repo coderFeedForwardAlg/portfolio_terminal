@@ -1,78 +1,40 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 
-const NavigationBar = () => {
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/project1', label: 'Project 1' },
+  { to: '/project2', label: 'Project 2' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/chat', label: 'Chat with AI' },
+];
+
+const NavigationBar = ({ theme, toggleTheme }) => {
+  const getLinkClass = ({ isActive }) => (
+    `site-nav__link${isActive ? ' site-nav__link--active' : ''}`
+  );
+
   return (
-    <nav style={{
-      backgroundColor: '#333',
-    }}>
-      <ul style={{
-        listStyleType: 'none',
-        margin: 0,
-        padding: 0,
-        display: 'flex'
-      }}>
-        <li style={{ marginRight: '20px' }}>
-          <Link
-            to="/"
-            style={{
-              color: 'white',
-              textDecoration: 'none',
-              fontSize: '18px'
-            }}
-          >
-            Home
-          </Link>
-        </li>
-        {/* <li style={{ marginRight: '20px' }}> */}
-        {/*   <Link */}
-        {/*     to="/terminal" */}
-        {/*     style={{ */}
-        {/*       color: 'white', */}
-        {/*       textDecoration: 'none', */}
-        {/*       fontSize: '18px' */}
-        {/*     }} */}
-        {/*   > */}
-        {/*     Terminal */}
-        {/*   </Link> */}
-        {/* </li> */}
-        <li style={{ marginRight: '20px' }}>
-          <Link
-            to="/project1"
-            style={{
-              color: 'white',
-              textDecoration: 'none',
-              fontSize: '18px'
-            }}
-          >
-            Project 1
-          </Link>
-        </li>
-        <li style={{ marginRight: '20px' }}>
-          <Link
-            to="/experience"
-            style={{
-              color: 'white',
-              textDecoration: 'none',
-              fontSize: '18px'
-            }}
-          >
-            Experience
-          </Link>
-        </li>
-        <li>
-          <Link
-            to="/chat"
-            style={{
-              color: 'white',
-              textDecoration: 'none',
-              fontSize: '18px'
-            }}
-          >
-            Chat with AI
-          </Link>
-        </li>
-      </ul>
+    <nav className="site-nav">
+      <div className="site-nav__inner">
+        <ul className="site-nav__list">
+          {links.map((link) => (
+            <li key={link.to}>
+              <NavLink
+                to={link.to}
+                end={link.to === '/'}
+                className={getLinkClass}
+              >
+                {link.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle Theme">
+          <span className="theme-toggle__icon">{theme === 'founder' ? '🚀' : '💼'}</span>
+          <span>{theme === 'founder' ? 'Founder Mode' : 'VC Mode'}</span>
+        </button>
+      </div>
     </nav>
   );
 };
