@@ -3,8 +3,9 @@ import { NavLink } from 'react-router-dom';
 
 const links = [
   { to: '/', label: 'Home' },
-  { to: '/project1', label: 'Project 1' },
-  { to: '/project2', label: 'Project 2' },
+  { to: '/project1', label: 'Insurance Projects' },
+  { to: '/rust-crates', label: 'Rust Crates' },
+  { to: '/blog', label: 'Blog' },
   { to: '/experience', label: 'Experience' },
   { to: '/chat', label: 'Chat with AI' },
 ];

@@ -253,8 +253,8 @@
 }
 
 .terminal-line {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  align-items: flex-start;
   gap: 0.3rem;
   max-width: 100%;
   margin-bottom: 1.5rem;
@@ -266,7 +266,8 @@
   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   font-size: 0.95rem;
   overflow-x: auto;
-  white-space: nowrap;
+  white-space: pre-wrap;
+  word-break: break-all;
 }
 
 .terminal-cursor {
