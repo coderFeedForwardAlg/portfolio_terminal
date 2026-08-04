@@ -103,7 +103,7 @@ const Project1Page = () => {
 
           <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', color: 'var(--text)' }}>Architecture & Technical Explanation</h3>
           <p className="page-copy" style={{ marginBottom: '1.5rem' }}>
-            Used Postgres with the paradadb extension to run similarity search within Postgres to find terms similar to what the user typed and sort by similarity.
+            Used Postgres with the ParadeDB extension to run similarity search within Postgres to find terms similar to what the user typed and sort by similarity.
           </p>
 
           <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', color: 'var(--text)' }}>Harcorp Life Screenshots</h3>
