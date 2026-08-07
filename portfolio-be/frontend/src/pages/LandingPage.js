@@ -22,7 +22,7 @@ const LandingPage = () => {
   // Dynamically change list of focus areas based on mode
   const focusAreas = isVCMode
     ? ['Enterprise scalability', 'Product-Market Fit', 'AI Integration', 'Team Alignment']
-    : ['Full-stack delivery', 'AI-enabled products', 'Backend architecture', 'Systems hacking'];
+    : ['Cracked programmer', 'AI-enabled products', 'Backend architecture', 'Systems design'];
 
   return (
     <div className="page-shell page-shell--centered">
@@ -52,7 +52,7 @@ const LandingPage = () => {
               <h1 className="page-title">Max Gaspers Scott</h1>
               <p className="page-subtitle">
                 <ThemeText
-                  founder="Full-stack engineer building maintainable products, practical AI tools, and scalable systems that wont page you at 3am"
+                  founder="Full-stack engineer building maintainable products, practical AI tools, and Scalable Systems."
                   vc="Developing Frontend and Backend features, AI solutions, and market-viable MVPs."
                 />
               </p>
@@ -94,7 +94,7 @@ const LandingPage = () => {
               <p className="page-copy landing-copy">
                 <ThemeText
                   founder="I am a full-stack developer with expertise in building maintainable and scalable code, and building end-to-end features in response to user pain points."
-                  vc="I am an experienced full-stack engineer specialized in accelerating product velocity, aligning  with business goals, and shipping reliable systems."
+                  vc="I am an experienced full-stack engineer specialized in accelerating product velocity, aligning with business goals, and shipping reliable systems."
                 />
               </p>
               <p className="page-copy landing-copy">

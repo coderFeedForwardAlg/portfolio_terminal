@@ -4,9 +4,9 @@ This is a tutorial about how to set up a VPS on Linode. By the end, you should b
 
 When things go wrong, don't forget to take a step back and think about what you're doing (beyond just copying and pasting commands). See if there are things you can do to verify the previous steps you have taken worked and read the documentation. Remember, fixing unexpected problems is a part of the process.
 
-The first step to self hosting a project is to get a virtual privat server to deploy on*. I use Linode because it's cheap and has a good CLI tool. You can set up your projects on most any VPS, and the steps will be mostly the same, but beginners may choose to use Linode and follow these steps exactly for the first time.
+The first step to self hosting a project is to get a virtual private server to deploy on*. I use Linode because it's cheap and has a good CLI tool. You can set up your projects on most any VPS, and the steps will be mostly the same, but beginners may choose to use Linode and follow these steps exactly for the first time.
 
-I will use the CLI because it's much easier to write down a list of commands to run and copy and paste them later than to remember which buttons to click. It will also help with automating the process or creating a VPS witch you may want one day.
+I will use the CLI because it's much easier to write down a list of commands to run and copy and paste them later than to remember which buttons to click. It will also help with automating the process or creating a VPS which you may want one day.
 
 The CLI docs are here: https://github.com/linode/linode-cli/wiki/Installation
 and the GitHub link: https://github.com/linode/linode-cli
@@ -15,7 +15,7 @@ and the GitHub link: https://github.com/linode/linode-cli
 If you are using Windows, I strongly recommend using WSL (Windows Subsystem for Linux). It will let you use Linux commands from your Windows computer.
 Here are the docs from Microsoft: https://learn.microsoft.com/en-us/windows/wsl/install.
 
-If you are useing macOS or Linux, the commands should be the same as what I use here.
+If you are using macOS or Linux, the commands should be the same as what I use here.
 
 ## SSH keys
 After you create the VPS, you will need to connect to it so you can run your application on it. For this, you will need SSH keys so the server knows who you are. So let's create some now!
@@ -46,14 +46,14 @@ pip3 install linode-cli
 ```
 
 Linux note:
-Linix/Unix based operating systems may have issues trying to install python packages globaly like this. To fix this use a vertual environment (which is a little more complicated but i what you should realy be going anyway for orginazation). You will need to instal uv, then use:
+Linux/Unix based operating systems may have issues trying to install python packages globally like this. To fix this use a virtual environment (which is a little more complicated but is what you should really be doing anyway for organization). You will need to install uv, then use:
 ```bash 
 uv venv .linode-env
 source .linode-env/bin/activate
 uv pip3 install linode-cli
 ```
 
-Now if you restart you terminal, just re run the `source .linode-env/bin/activate` to reacivate the env so you can use linode-cli.
+Now if you restart your terminal, just re run the `source .linode-env/bin/activate` to reactivate the env so you can use linode-cli.
 
 
 Then configure the tool
@@ -128,9 +128,9 @@ To keep your site up you will need to continue to pay linode 5$/month. If you ar
 linode-cli linodes delete vps-id
 ```
 
-Where vps-id is the id of you VPS, witch you can get from listing the VPSs you have.
+Where vps-id is the id of your VPS, which you can get from listing the VPSs you have.
 
 Congratulations! You now know how to create a VPS that's ready to host your applications.
 
-* You can also get an old laptop and use that, whitch would require you to set up networking among other things. This would likely be much cheaper, but I would not recommend it to people who are new to self-hosting.
+* You can also get an old laptop and use that, which would require you to set up networking among other things. This would likely be much cheaper, but I would not recommend it to people who are new to self-hosting.
 

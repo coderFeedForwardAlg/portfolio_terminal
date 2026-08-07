@@ -47,7 +47,7 @@ const projects = [
     title: 'wiki-tui',
     meta: 'Contributor',
     bullets: [
-      'Have made PRs that have been merged into the wiki-tui project that lets users view wikipedia pages from the cli.',
+      'Have made PRs that have been merged into the wiki-tui project that lets users view Wikipedia pages from the cli.',
       <>
         Link:{' '}
         <a className="subtle-link" href="https://github.com/Builditluc/wiki-tui" target="_blank" rel="noopener noreferrer">
