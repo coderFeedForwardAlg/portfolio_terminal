@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import img1_1 from '../media/img1-1.png';
 import img1_2 from '../media/img1-2.png';
+import img2_1 from '../media/harcorp-begin.png';
+import img2_2 from '../media/harcorp-end.png';
+
 
 const technologies = ['React.js', 'Python', 'FastAPI', 'OpenAI API', 'Vector databases', 'Docker', 'Cloud infrastructure'];
 const features = ['Document upload & processing', 'Natural language querying', 'Context-aware responses', 'Interactive chat interface', 'Secure data handling', 'Performance monitoring'];
@@ -8,6 +11,11 @@ const screenshots = [
   { src: img1_2, alt: 'Application interface' },
   { src: img1_1, alt: 'Query results' },
 ];
+const harcorp_screenshots = [
+  { src: img2_1, alt: 'Application interface' },
+  { src: img2_2, alt: 'Query results' },
+];
+
 
 const Project1Page = () => {
   const [modalOpen, setModalOpen] = useState(false);
@@ -108,7 +116,7 @@ const Project1Page = () => {
 
           <h3 style={{ fontSize: '1.2rem', marginBottom: '0.75rem', color: 'var(--text)' }}>Harcorp Life Screenshots</h3>
           <div className="image-grid">
-            {screenshots.map((shot) => (
+            {harcorp_screenshots.map((shot) => (
               <div key={'harcorp-' + shot.alt} className="image-card">
                 <img
                   src={shot.src}
